@@ -1,0 +1,416 @@
+[
+  {
+    "id": "arc",
+    "name": "Arc Shader (Port)",
+    "version": "0.15.2-gl46",
+    "author": "Null-MC (upstream Arc-Shader)",
+    "license": "MIT",
+    "upstreamUrl": "https://github.com/Null-MC/Arc-Shader",
+    "hdrOutput": true,
+    "defines": {
+      "ARC_TONEMAP_HEJL_BURGESS": 1
+    },
+    "descriptionJa": "Hejl-Burgess トーンマッピングと透明感のある大気表現を備えたモダン HDR ポート。",
+    "descriptionEn": "Clean atmospheric HDR shader port featuring Hejl-Burgess filmic tonemapping.",
+    "tags": [
+      "HDR",
+      "Filmic",
+      "Atmosphere"
+    ],
+    "previewImage": null,
+    "downloadUrl": "/downloads/shaderpacks/arc.zip",
+    "fileName": "europium-arc-0.15.2-gl46.zip",
+    "sizeBytes": 4164,
+    "sha256": "6ec84a8768543a617be021ef5c0546aeabeeababba946808b16a8b1584a4e632",
+    "pipeline": {
+      "schemaVersion": 1,
+      "id": "arc",
+      "name": "Arc Shader (Port)",
+      "version": "0.15.2-gl46",
+      "author": "Null-MC (upstream Arc-Shader)",
+      "license": "MIT",
+      "upstreamUrl": "https://github.com/Null-MC/Arc-Shader",
+      "surfaceShader": "shaders/surface_shade.glsl",
+      "postShader": "shaders/post_composite.glsl",
+      "skyShader": "shaders/sky_shade.glsl",
+      "hdrOutput": true,
+      "defines": {
+        "ARC_TONEMAP_HEJL_BURGESS": 1
+      }
+    },
+    "notice": "# Arc Shader (GLSL 460 Core V-Buffer Port)\n\n- Upstream: https://github.com/Null-MC/Arc-Shader (v0.15.2)\n- Author: Null-MC\n- License: MIT License (`MIT`)\n\nPorted algorithms for `europium`:\n- Stylized warm directional sun + skylight fill + rich orange torchlight (`surface_shade.glsl`)\n- Ported `tonemap_HejlBurgess` / `tonemap_Tech` curve from `shaders/lib/camera/tonemap.glsl` + highlight bloom glow (`post_composite.glsl`).\n"
+  },
+  {
+    "id": "ctrvcr",
+    "name": "CTR VCR (Port)",
+    "version": "1.4.5-gl46",
+    "author": "millennIumAMbiguity (upstream ctrvcr)",
+    "license": "Apache-2.0",
+    "upstreamUrl": "https://github.com/millennIumAMbiguity/ctrvcr",
+    "hdrOutput": false,
+    "defines": {
+      "CRT_DISTORTION": 0.14,
+      "CRT_SCANLINES": 1
+    },
+    "descriptionJa": "ブラウン管 (CRT) の湾曲と走査線、レトロビデオ風の質感を楽しめる SDR スタイライズドシェーダー。",
+    "descriptionEn": "Retro CRT curvature and scanline stylized SDR shader port.",
+    "tags": [
+      "SDR",
+      "Retro",
+      "Stylized"
+    ],
+    "previewImage": null,
+    "downloadUrl": "/downloads/shaderpacks/ctrvcr.zip",
+    "fileName": "europium-ctrvcr-1.4.5-gl46.zip",
+    "sizeBytes": 4182,
+    "sha256": "1705ff947c117b9ea5d5dd8f82aa2f40c9c8bfde694c0583a4c90caabc53d1a5",
+    "pipeline": {
+      "schemaVersion": 1,
+      "id": "ctrvcr",
+      "name": "CTR VCR (Port)",
+      "version": "1.4.5-gl46",
+      "author": "millennIumAMbiguity (upstream ctrvcr)",
+      "license": "Apache-2.0",
+      "upstreamUrl": "https://github.com/millennIumAMbiguity/ctrvcr",
+      "surfaceShader": "shaders/surface_shade.glsl",
+      "postShader": "shaders/post_composite.glsl",
+      "skyShader": "shaders/sky_shade.glsl",
+      "hdrOutput": false,
+      "defines": {
+        "CRT_DISTORTION": 0.14,
+        "CRT_SCANLINES": 1
+      }
+    },
+    "notice": "# CTR VCR (GLSL 460 Core V-Buffer Port)\n\n- Upstream: https://github.com/millennIumAMbiguity/ctrvcr (v1.4.5)\n- Author: millennIumAMbiguity\n- License: Apache License 2.0 (`Apache-2.0`)\n\nPorted algorithms for `europium`:\n- Warm vintage VCR lighting (`surface_shade.glsl`)\n- Ported from `shaders/program/composite.fsh`: CRT barrel curvature distortion, subtle pixel quantization, RGB phosphor chromatic aberration, animated VHS tape grain (`u_Frame.currTick + u_Frame.partialTick`), scanlines, and 4x4 Bayer ordered dithering (`post_composite.glsl`).\n"
+  },
+  {
+    "id": "e-lite-shaders",
+    "name": "E-LITE Shaders (Port)",
+    "version": "ELT515-gl46",
+    "author": "EntokitoDezonze (upstream E-LITE-shaders, MakeUp edit)",
+    "license": "LGPL-3.0-or-later",
+    "upstreamUrl": "https://github.com/EntokitoDezonze/E-LITE-shaders",
+    "hdrOutput": true,
+    "defines": {
+      "ELITE_BLOOM_STRENGTH": 1.15,
+      "ELITE_SHARP_FORCE": 0.45
+    },
+    "descriptionJa": "軽快さを維持しつつ強めのブルームとシャープネスで鮮やかに仕上げる MakeUp 派生 HDR ポート。",
+    "descriptionEn": "Vibrant MakeUp-derived HDR port balancing strong bloom and crisp sharpening.",
+    "tags": [
+      "HDR",
+      "Lightweight",
+      "Bloom"
+    ],
+    "previewImage": null,
+    "downloadUrl": "/downloads/shaderpacks/e-lite-shaders.zip",
+    "fileName": "europium-e-lite-shaders-ELT515-gl46.zip",
+    "sizeBytes": 4342,
+    "sha256": "dbcfa9291d36b59f492b2437a50a7d0413bd2e432da9dce034e3eaf8d0435dff",
+    "pipeline": {
+      "schemaVersion": 1,
+      "id": "e-lite-shaders",
+      "name": "E-LITE Shaders (Port)",
+      "version": "ELT515-gl46",
+      "author": "EntokitoDezonze (upstream E-LITE-shaders, MakeUp edit)",
+      "license": "LGPL-3.0-or-later",
+      "upstreamUrl": "https://github.com/EntokitoDezonze/E-LITE-shaders",
+      "surfaceShader": "shaders/surface_shade.glsl",
+      "postShader": "shaders/post_composite.glsl",
+      "skyShader": "shaders/sky_shade.glsl",
+      "hdrOutput": true,
+      "defines": {
+        "ELITE_BLOOM_STRENGTH": 1.15,
+        "ELITE_SHARP_FORCE": 0.45
+      }
+    },
+    "notice": "# E-LITE Shaders (GLSL 460 Core V-Buffer Port)\n\n- Upstream: https://github.com/EntokitoDezonze/E-LITE-shaders (vELT515)\n- Author: EntokitoDezonze (based on MakeUp - Ultra Fast by Javier Garduño)\n- License: GNU Lesser General Public License v3.0 or later (`LGPL-3.0-or-later`)\n\nPorted algorithms for `europium`:\n- High-contrast sunlight & cool ambient shadow lighting + atmospheric sky haze (`surface_shade.glsl`)\n- Ported `fakeBloom`, clamped 5-tap `sharpen` (`delta = 1.0666`, `light_mask`), `vignette`, and MakeUp `custom_sigmoid` (`post_composite.glsl`).\n"
+  },
+  {
+    "id": "makeup-ultra-fast",
+    "name": "MakeUp - Ultra Fast (Port)",
+    "version": "9.6b-gl46",
+    "author": "Javier Garduño (upstream MakeUpUltraFast)",
+    "license": "LGPL-3.0-or-later",
+    "upstreamUrl": "https://github.com/javiergcim/MakeUpUltraFast",
+    "hdrOutput": true,
+    "defines": {
+      "MAKEUP_SHARPEN": 1
+    },
+    "descriptionJa": "高フレームレート重視の超軽量 HDR シェーダーポート。シャープネス補正付きで日常プレイに最適。",
+    "descriptionEn": "Ultra-lightweight HDR shader port with sharpening for high-FPS everyday play.",
+    "tags": [
+      "HDR",
+      "Lightweight",
+      "Performance"
+    ],
+    "previewImage": null,
+    "downloadUrl": "/downloads/shaderpacks/makeup-ultra-fast.zip",
+    "fileName": "europium-makeup-ultra-fast-9.6b-gl46.zip",
+    "sizeBytes": 4529,
+    "sha256": "ae5970e4ea8278ef8d8982e19c5605e64d6e9684c4fdbd4b0ec070ff6c4b40b7",
+    "pipeline": {
+      "schemaVersion": 1,
+      "id": "makeup-ultra-fast",
+      "name": "MakeUp - Ultra Fast (Port)",
+      "version": "9.6b-gl46",
+      "author": "Javier Garduño (upstream MakeUpUltraFast)",
+      "license": "LGPL-3.0-or-later",
+      "upstreamUrl": "https://github.com/javiergcim/MakeUpUltraFast",
+      "surfaceShader": "shaders/surface_shade.glsl",
+      "postShader": "shaders/post_composite.glsl",
+      "skyShader": "shaders/sky_shade.glsl",
+      "hdrOutput": true,
+      "defines": {
+        "MAKEUP_SHARPEN": 1
+      }
+    },
+    "notice": "# MakeUp - Ultra Fast (GLSL 460 Core V-Buffer Port)\n\n- Upstream: https://github.com/javiergcim/MakeUpUltraFast (v9.6b)\n- Author: Javier Garduño\n- License: GNU Lesser General Public License v3.0 or later (`LGPL-3.0-or-later`)\n\nPorted algorithms for `europium`:\n- Surface warm sunlight / cool shadow ambient + warm torch curve + exponential sky haze (`surface_shade.glsl`)\n- MakeUp `custom_sigmoid` filmic curve (`1.4 * c / pow(pow(c, 2.5) + 1.0, 0.4)` -> `pow(..., 1.15)`), Oklab vibrance boost, and 5-tap sharpen (`post_composite.glsl`).\n"
+  },
+  {
+    "id": "mellow",
+    "name": "Mellow Shader (Port)",
+    "version": "3.5-gl46",
+    "author": "TheCMK (upstream mellow-shader)",
+    "license": "MIT",
+    "upstreamUrl": "https://codeberg.org/TheCMK/mellow-shader",
+    "hdrOutput": true,
+    "defines": {
+      "MELLOW_PURKINJE": 1
+    },
+    "descriptionJa": "温かみのある大気散乱と夜間のプルキンエ効果（暗順応色調）が特徴の優しいルックの HDR ポート。",
+    "descriptionEn": "Warm atmospheric HDR port with Purkinje night-vision color adaptation.",
+    "tags": [
+      "HDR",
+      "Warm",
+      "Purkinje"
+    ],
+    "previewImage": "/images/mellow.png",
+    "downloadUrl": "/downloads/shaderpacks/mellow.zip",
+    "fileName": "europium-mellow-3.5-gl46.zip",
+    "sizeBytes": 4775,
+    "sha256": "e6e0aed3e366c52a833b2a011a26533b5f79308dbc8b967402662d8a92fe3922",
+    "pipeline": {
+      "schemaVersion": 1,
+      "id": "mellow",
+      "name": "Mellow Shader (Port)",
+      "version": "3.5-gl46",
+      "author": "TheCMK (upstream mellow-shader)",
+      "license": "MIT",
+      "upstreamUrl": "https://codeberg.org/TheCMK/mellow-shader",
+      "surfaceShader": "shaders/surface_shade.glsl",
+      "postShader": "shaders/post_composite.glsl",
+      "skyShader": "shaders/sky_shade.glsl",
+      "hdrOutput": true,
+      "defines": {
+        "MELLOW_PURKINJE": 1
+      }
+    },
+    "notice": "# Mellow Shader (GLSL 460 Core V-Buffer Port)\n\n- Upstream: https://codeberg.org/TheCMK/mellow-shader (v3.5)\n- Author: TheCMK\n- License: MIT License (`MIT`)\n\nPorted algorithms for `europium`:\n- Soft warm atmospheric shading + warm blocklight + smooth horizon haze (`surface_shade.glsl`)\n- `purkinje_effect` scotopic night blue shift, `agxPunchy` display transform, `apply_vibrance`, and soft bloom glow from `tonemap_operators.glsl` / `tonemap.glsl` (`post_composite.glsl`).\n"
+  },
+  {
+    "id": "miniature-shader",
+    "name": "Miniature Shader (Port)",
+    "version": "2.19-gl46",
+    "author": "mateuskreuch (upstream minecraft-miniature-shader)",
+    "license": "MIT",
+    "upstreamUrl": "https://github.com/mateuskreuch/minecraft-miniature-shader",
+    "hdrOutput": true,
+    "defines": {
+      "MINIATURE_REFLECTION_TINT": 1
+    },
+    "descriptionJa": "彩度と反射ティントを整え、箱庭・ミニチュア模型のような見やすさを追求した HDR ポート。",
+    "descriptionEn": "Crisp miniature-like HDR port with balanced saturation and reflection tint.",
+    "tags": [
+      "HDR",
+      "Clean",
+      "Stylized"
+    ],
+    "previewImage": null,
+    "downloadUrl": "/downloads/shaderpacks/miniature-shader.zip",
+    "fileName": "europium-miniature-shader-2.19-gl46.zip",
+    "sizeBytes": 3882,
+    "sha256": "a9eaad1f9b62b7fbdbd2db234047eae95f9f2f329bec002a98fc9bda0e5f358b",
+    "pipeline": {
+      "schemaVersion": 1,
+      "id": "miniature-shader",
+      "name": "Miniature Shader (Port)",
+      "version": "2.19-gl46",
+      "author": "mateuskreuch (upstream minecraft-miniature-shader)",
+      "license": "MIT",
+      "upstreamUrl": "https://github.com/mateuskreuch/minecraft-miniature-shader",
+      "surfaceShader": "shaders/surface_shade.glsl",
+      "postShader": "shaders/post_composite.glsl",
+      "skyShader": "shaders/sky_shade.glsl",
+      "hdrOutput": true,
+      "defines": {
+        "MINIATURE_REFLECTION_TINT": 1
+      }
+    },
+    "notice": "# Miniature Shader (GLSL 460 Core V-Buffer Port)\n\n- Upstream: https://github.com/mateuskreuch/minecraft-miniature-shader (v2.19)\n- Author: mateuskreuch\n- License: MIT License (`MIT`)\n\nPorted algorithms for `europium`:\n- `getAmbientColor.glsl` 4th-degree sunlight ambient boost polynomial + `getLightColor.vsh` `sunRedness` solar/lunar color balance (`surface_shade.glsl`)\n- Clean vivid miniature saturation & soft edge focus (`post_composite.glsl`).\n"
+  },
+  {
+    "id": "noble",
+    "name": "Noble Shaders (Port)",
+    "version": "1.9.9-gl46",
+    "author": "Belmu (upstream NobleRT)",
+    "license": "GPL-3.0-only",
+    "upstreamUrl": "https://github.com/BelmuTM/NobleRT",
+    "hdrOutput": true,
+    "defines": {
+      "NOBLE_PURKINJE": 1
+    },
+    "descriptionJa": "深い大気表現と夜間プルキンエ効果・立体感のあるライティングを狙った本格 HDR ポート。",
+    "descriptionEn": "Atmospheric HDR port with Purkinje night response and rich contrast.",
+    "tags": [
+      "HDR",
+      "Cinematic",
+      "Purkinje"
+    ],
+    "previewImage": null,
+    "downloadUrl": "/downloads/shaderpacks/noble.zip",
+    "fileName": "europium-noble-1.9.9-gl46.zip",
+    "sizeBytes": 4661,
+    "sha256": "abb4d3d1155ec4f1dec176db91f2161f52ee1ff8e6bba6b166e20c877cf31839",
+    "pipeline": {
+      "schemaVersion": 1,
+      "id": "noble",
+      "name": "Noble Shaders (Port)",
+      "version": "1.9.9-gl46",
+      "author": "Belmu (upstream NobleRT)",
+      "license": "GPL-3.0-only",
+      "upstreamUrl": "https://github.com/BelmuTM/NobleRT",
+      "surfaceShader": "shaders/surface_shade.glsl",
+      "postShader": "shaders/post_composite.glsl",
+      "skyShader": "shaders/sky_shade.glsl",
+      "hdrOutput": true,
+      "defines": {
+        "NOBLE_PURKINJE": 1
+      }
+    },
+    "notice": "# Noble Shaders (GLSL 460 Core V-Buffer Port)\n\n- Upstream: https://github.com/BelmuTM/NobleRT (v1.9.9)\n- Author: Belmu\n- License: GNU General Public License v3.0 only (`GPL-3.0-only`)\n\nPorted algorithms for `europium`:\n- Physically inspired linear sky/sun irradiance + warm torch falloff + Rayleigh/Mie-tinted atmospheric fog (`surface_shade.glsl`)\n- Scotopic Purkinje shift, highlight bloom contribution, AgX filmic tonemapping, and soft filmic exposure from `programs/post/color_grading.glsl` (`post_composite.glsl`).\n"
+  },
+  {
+    "id": "pixel-perfect",
+    "name": "Pixel Perfect (Port)",
+    "version": "1.5.2-gl46",
+    "author": "kolgushev (upstream Pixel-Perfect-B)",
+    "license": "LGPL-3.0-or-later",
+    "upstreamUrl": "https://github.com/kolgushev/Pixel-Perfect-B",
+    "hdrOutput": true,
+    "defines": {
+      "PP_SPECULAR": 1
+    },
+    "descriptionJa": "ピクセルアートの輪郭を崩さずにスペキュラーと立体感を加えるシャープ志向の HDR ポート。",
+    "descriptionEn": "Crisp pixel-art preserving HDR port with clean specular highlights.",
+    "tags": [
+      "HDR",
+      "Crisp",
+      "Specular"
+    ],
+    "previewImage": "/images/pixel-perfect.png",
+    "downloadUrl": "/downloads/shaderpacks/pixel-perfect.zip",
+    "fileName": "europium-pixel-perfect-1.5.2-gl46.zip",
+    "sizeBytes": 4158,
+    "sha256": "fe114c5fdbf9812997412c23600e12cbf000fdc4dfbb76425b7e6c73c73f1e7b",
+    "pipeline": {
+      "schemaVersion": 1,
+      "id": "pixel-perfect",
+      "name": "Pixel Perfect (Port)",
+      "version": "1.5.2-gl46",
+      "author": "kolgushev (upstream Pixel-Perfect-B)",
+      "license": "LGPL-3.0-or-later",
+      "upstreamUrl": "https://github.com/kolgushev/Pixel-Perfect-B",
+      "surfaceShader": "shaders/surface_shade.glsl",
+      "postShader": "shaders/post_composite.glsl",
+      "skyShader": "shaders/sky_shade.glsl",
+      "hdrOutput": true,
+      "defines": {
+        "PP_SPECULAR": 1
+      }
+    },
+    "notice": "# Pixel Perfect (GLSL 460 Core V-Buffer Port)\n\n- Upstream: https://github.com/kolgushev/Pixel-Perfect-B (v1.5.2)\n- Author: kolgushev\n- License: GNU Lesser General Public License v3.0 or later (`LGPL-3.0-or-later`)\n\nPorted algorithms for `europium`:\n- `calculate_lighting.glsl`: solar/lunar normal lighting, torch power curve, and optional Blinn-Phong solar specular with Schlick Fresnel reflectance (`surface_shade.glsl`)\n- `tonemapping.glsl`: `uncharted2_filmic` (`W = 11.2`, `exposure_bias = 2.0`) and `linear_to_srgb` (`post_composite.glsl`).\n"
+  },
+  {
+    "id": "renderpearl",
+    "name": "RenderPearl (Port)",
+    "version": "2.8.0-gl46",
+    "author": "Luracasmus (upstream renderpearl)",
+    "license": "MIT",
+    "upstreamUrl": "https://github.com/Luracasmus/renderpearl",
+    "hdrOutput": true,
+    "defines": {
+      "RENDERPEARL_SPECULAR": 1
+    },
+    "descriptionJa": "澄んだ水面とスペキュラー表現、透明感のある空の色調を重視したバランス型 HDR ポート。",
+    "descriptionEn": "Balanced HDR port emphasizing specular surfaces and clear skies.",
+    "tags": [
+      "HDR",
+      "Specular",
+      "Balanced"
+    ],
+    "previewImage": null,
+    "downloadUrl": "/downloads/shaderpacks/renderpearl.zip",
+    "fileName": "europium-renderpearl-2.8.0-gl46.zip",
+    "sizeBytes": 4039,
+    "sha256": "589acf22d040cf2918dca6eac337d14efb740cd7862703ca7bddc930caaba08f",
+    "pipeline": {
+      "schemaVersion": 1,
+      "id": "renderpearl",
+      "name": "RenderPearl (Port)",
+      "version": "2.8.0-gl46",
+      "author": "Luracasmus (upstream renderpearl)",
+      "license": "MIT",
+      "upstreamUrl": "https://github.com/Luracasmus/renderpearl",
+      "surfaceShader": "shaders/surface_shade.glsl",
+      "postShader": "shaders/post_composite.glsl",
+      "skyShader": "shaders/sky_shade.glsl",
+      "hdrOutput": true,
+      "defines": {
+        "RENDERPEARL_SPECULAR": 1
+      }
+    },
+    "notice": "# RenderPearl (GLSL 460 Core V-Buffer Port)\n\n- Upstream: https://github.com/Luracasmus/renderpearl (v2.8.0-beta.4)\n- Author: Luracasmus\n- License: MIT License (`MIT`)\n\nPorted algorithms for `europium`:\n- Linear PBR sunlight, Schlick Fresnel grazing sky sheen, and Blinn-Phong solar specular highlight (`surface_shade.glsl`)\n- Uchimura 2017 tonemapping operator (ported from `shaders/lib/tonemap.glsl`) (`post_composite.glsl`).\n"
+  },
+  {
+    "id": "vanillaa",
+    "name": "VanillAA (Port)",
+    "version": "1.3-gl46",
+    "author": "leo60228 (upstream VanillAA-Shaders)",
+    "license": "MPL-2.0",
+    "upstreamUrl": "https://github.com/leo60228/VanillAA-Shaders",
+    "hdrOutput": false,
+    "defines": {
+      "CAS_AMOUNT": 0.75
+    },
+    "descriptionJa": "バニラの色味をほぼそのまま維持しつつ、FidelityFX CAS シャープネスで視認性を高める SDR ポート。",
+    "descriptionEn": "Vanilla-faithful SDR port enhanced with FidelityFX CAS sharpening.",
+    "tags": [
+      "SDR",
+      "Vanilla+",
+      "CAS"
+    ],
+    "previewImage": null,
+    "downloadUrl": "/downloads/shaderpacks/vanillaa.zip",
+    "fileName": "europium-vanillaa-1.3-gl46.zip",
+    "sizeBytes": 3798,
+    "sha256": "3f839ada6d7ef99822fa7980bfd1b45e775844590523977e8659dc018036440e",
+    "pipeline": {
+      "schemaVersion": 1,
+      "id": "vanillaa",
+      "name": "VanillAA (Port)",
+      "version": "1.3-gl46",
+      "author": "leo60228 (upstream VanillAA-Shaders)",
+      "license": "MPL-2.0",
+      "upstreamUrl": "https://github.com/leo60228/VanillAA-Shaders",
+      "surfaceShader": "shaders/surface_shade.glsl",
+      "postShader": "shaders/post_composite.glsl",
+      "skyShader": "shaders/sky_shade.glsl",
+      "hdrOutput": false,
+      "defines": {
+        "CAS_AMOUNT": 0.75
+      }
+    },
+    "notice": "# VanillAA (GLSL 460 Core V-Buffer Port)\n\n- Upstream: https://github.com/leo60228/VanillAA-Shaders (v1.3)\n- Author: leo60228\n- License: Mozilla Public License 2.0 (`MPL-2.0`, file headers preserved; CAS snippet MIT license by AMD)\n\nPorted algorithms for `europium`:\n- Faithful vanilla block lighting (`surface_shade.glsl`)\n- AMD FidelityFX Contrast Adaptive Sharpening (`CAS`, ported from `shaders/final.fsh`) (`post_composite.glsl`).\n"
+  }
+]

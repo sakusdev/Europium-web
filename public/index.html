@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Europium (ゆーろぴうむ！) — OpenGL 4.6 GPU-Driven V-Buffer Renderer &amp; Shaderpacks</title>
+  <meta name="description" content="Sodium 0.6.13+ 上で動作する Minecraft 1.21.1 向け OpenGL 4.6 Core GPU駆動 V-Buffer レンダラー＆モダンGL移植シェーダー配布サイト" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/">
+        <span class="eu-badge"><small>63</small>Eu</span>
+        <span class="brand-text">
+          <span>Europium <span style="font-weight:500;color:var(--text-muted)">ゆーろぴうむ！</span></span>
+          <small>OpenGL 4.6 V-Buffer Engine</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="メニュー">☰</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="/">概要</a>
+        <a href="/shaders/">シェーダー配布 (10種)</a>
+        <a href="/architecture/">設計・パイプライン</a>
+        <a href="/benchmarks/">実機ベンチマーク</a>
+        <a class="nav-cta" href="https://github.com/sakusdev/Europium" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Minecraft 1.21.1 · Fabric &amp; NeoForge · Sodium 0.6.13+ Required</div>
+          <h1><span class="gradient-text">OpenGL 4.6 Core GPU駆動</span><br />次世代 V-Buffer シェーダー基盤</h1>
+          <p class="lead">
+            <strong>Europium（ゆーろぴうむ！）</strong>は、Sodium のマルチスレッドチャンク構築の上に構築された、
+            独自の <strong>32-bit V-Buffer + Compute Resolve</strong> パイプラインと <strong>Flywheel 1.0.6+ GPU駆動統合</strong> を備える軽量・高速な次世代シェーダーエンジンです。
+            さらに、モダン GL 4.6 向けに移植した OSS シェーダーパック群をこのサイトから直接ダウンロードできます。
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/shaders/">移植シェーダーパックを探す (10種) →</a>
+            <a class="btn" href="/architecture/">アーキテクチャを見る</a>
+            <a class="btn" href="/benchmarks/">Create + Mekanism ベンチ結果</a>
+          </div>
+        </div>
+
+        <aside class="element-card" aria-label="Europium Spec Card">
+          <div class="element-top">
+            <span>63 · Lanthanide Phosphor</span>
+            <span>GL 4.6 Core</span>
+          </div>
+          <div class="element-symbol">Eu</div>
+          <div class="element-name">Europium / ゆーろぴうむ！</div>
+          <div class="element-sub">org.sakus.europium · LGPL-3.0-only</div>
+          <div class="element-specs">
+            <div><span>必須前提 Mod</span><strong>Sodium 0.6.13+</strong></div>
+            <div><span>Mod 機械統合</span><strong>Flywheel 1.0.6+</strong></div>
+            <div><span>主要描画方式</span><strong>32-bit V-Buffer</strong></div>
+            <div><span>同梱/配布パック</span><strong>10 OSS GL46 Ports</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>なぜ Europium を作ったのか？</h2>
+            <p>従来の Iris/OptiFine 系 G-Buffer 多段ラスタライズではなく、モダン OpenGL 4.6 の強みをそのまま Minecraft に適用しています。</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>1. 2パス Hi-Z + Compaction</h3>
+            <p>Reversed-Z と Single-Pass Downsampler (SPD) Hi-Z ピラミッドによる 2 段階オクルージョンカリングと GPU プリミティブ圧縮で、裏側や遮蔽された面を描画前に排除します。</p>
+          </article>
+          <article class="card">
+            <h3>2. Flywheel GPU-Driven Layer 2</h3>
+            <p><code>europium:gpu_driven</code> バックエンド（優先度 2000）を登録し、Create 等のキネティック部品を差分スライス DMA と <code>glMultiDrawArraysIndirectCount</code> で高速描画します。</p>
+          </article>
+          <article class="card">
+            <h3>3. モダン GL46 専用シェーダー形式</h3>
+            <p>各シェーダーは Compute / Fragment フック（<code>surface_shade.glsl</code>, <code>sky_shade.glsl</code>, <code>post_composite.glsl</code>）として単一ソースで統合され、全 10 種の OSS 移植パックが動作します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>実機スクリーンショット &amp; 動作確認済み構成</h2>
+            <p>Fabric / NeoForge 両ローダーでテスト済み。OpenGL 4.6 非対応環境では自動的に Sodium フォールバックへ安全に退避します。</p>
+          </div>
+          <a class="btn btn-sm" href="/shaders/">全 10 パック一覧 →</a>
+        </div>
+        <div class="grid-3">
+          <figure class="shot-card">
+            <img src="/images/mellow.png" alt="Mellow Shader GL46 Port Screenshot" loading="lazy" />
+            <figcaption>
+              <strong>Mellow Shader (GL46 Port)</strong>
+              温かみのある大気散乱と夜間プルキンエ効果（MIT）
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="/images/pixel-perfect.png" alt="Pixel Perfect GL46 Port Screenshot" loading="lazy" />
+            <figcaption>
+              <strong>Pixel Perfect (GL46 Port)</strong>
+              ブロック輪郭を保ったシャープなスペキュラー表現（LGPL-3.0）
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="/images/bench-europium.png" alt="NeoForge Create + Mekanism 4,930 blocks on Europium" loading="lazy" />
+            <figcaption>
+              <strong>Create + Mekanism 4,930 ブロック実機検証</strong>
+              NeoForge 1.21.1 · 1920×1181 平均 151.59 FPS（1% Low 54.02 FPS）
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card">
+            <h3>クイックスタート（プレイヤー向け）</h3>
+            <p style="margin-bottom:10px">
+              前提 Mod として <strong>Minecraft 1.21.1</strong>・<strong>Java 21+</strong>・<strong>Sodium 0.6.13 以上</strong> が必要です（Iris / Oculus / OptiFine / VulkanMod / Nvidium とは併用不可）。
+            </p>
+            <pre><code>1. Sodium 0.6.13+ と Europium を mods/ へ配置
+2. このサイトの「シェーダー配布」から .zip を取得
+3. &lt;gameDir&gt;/shaderpacks/ に展開または配置
+4. 設定画面 (または -Deuropium.shaderPack=arc 等) で適用</code></pre>
+          </div>
+          <div class="card">
+            <h3>開発・ビルド（ソースコードから）</h3>
+            <p style="margin-bottom:10px">
+              <code>:core-gl</code> と <code>:pipeline</code> は純粋な Java 21 + LWJGL モジュールとして完全に分離されています。
+            </p>
+            <pre><code># 検証ゲート (JUnit + glslangValidator + 静的Lint + モジュール境界)
+.\gradlew.bat check validateShaders lintShaders checkModuleBoundaries
+
+# Fabric / NeoForge クライアント起動
+.\gradlew.bat :mc-bridge:fabric:runClient
+.\gradlew.bat :mc-bridge:neoforge:runClient</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Europium (ゆーろぴうむ！) · Mod ID <code>europium</code> · LGPL-3.0-only</span>
+      <span>Powered by Cloudflare Workers · <a href="/api/shaderpacks">Catalog JSON API</a> · <a href="https://github.com/sakusdev/Europium" target="_blank" rel="noopener noreferrer">Source Repo</a></span>
+    </div>
+  </footer>
+  <script src="/scripts/nav.js"></script>
+</body>
+</html>
