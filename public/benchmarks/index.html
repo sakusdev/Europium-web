@@ -11,30 +11,30 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand" href="/">
-        <span class="eu-badge"><small>63</small>Eu</span>
-        <span class="brand-text">
-          <span>Europium <span style="font-weight:500;color:var(--text-muted)">ゆーろぴうむ！</span></span>
-          <small>Modded Benchmark Results</small>
-        </span>
+        <span class="eu-mark"><small>63</small>Eu</span>
+        <span class="brand-name">Europium <span class="brand-ja">ゆーろぴうむ！</span></span>
       </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="メニュー">☰</button>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="メニュー">[MENU]</button>
       <nav class="nav-links" data-nav-links>
         <a href="/">概要</a>
-        <a href="/shaders/">シェーダー配布 (10種)</a>
-        <a href="/architecture/">設計・パイプライン</a>
-        <a href="/benchmarks/">実機ベンチマーク</a>
-        <a class="nav-cta" href="https://github.com/sakusdev/Europium" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="/shaders/">シェーダー (10種)</a>
+        <a href="/architecture/">仕様・パイプライン</a>
+        <a href="/benchmarks/">ベンチマーク</a>
+        <a href="https://github.com/sakusdev/Europium" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero" style="padding-bottom:32px">
+    <section class="page-intro">
       <div class="container">
-        <div class="eyebrow">NeoForge 1.21.1 · Create 6.0.10 (Flywheel 1.0.6) · Mekanism 10.7.19</div>
-        <h1><span class="gradient-text">Create + Mekanism 稼働工場</span><br />1920×1181 実機 A/B ベンチマーク</h1>
+        <div class="tech-bar">
+          <span>NeoForge 1.21.1 · Create 6.0.10 (Flywheel 1.0.6) · Mekanism 10.7.19</span>
+          <span class="tech-bar-dim">1920x1181 · RADEON 780M</span>
+        </div>
+        <h1><span class="nowrap">Create + Mekanism</span> 稼働工場<br />実機 A/B ベンチマーク</h1>
         <p class="lead">
-          工業 Mod が密集した実環境を再現するため、<strong>Create 2,814 ブロック（回転キネティック要素 2,838 / Layer 2 インスタンス 2,906）</strong> と <strong>Mekanism 2,116 ブロック（風力発電機・精錬工場・導管群）</strong> の計 <strong>4,930 ブロック</strong> を同画面に収めたセーブデータで 5 秒間のフレーム時間計測を行いました。
+          工業 Mod が密集した実環境を再現するため、<strong>Create 2,814 ブロック（回転キネティック要素 2,838 / Layer 2 インスタンス 2,906）</strong> と <strong>Mekanism 2,116 ブロック（風力発電機・精錬工場・導管群）</strong> の計 <strong>4,930 ブロック</strong> を同画面に収めたセーブデータで 5 秒間のフレーム時間計測を実施しました。
         </p>
       </div>
     </section>
@@ -43,25 +43,24 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>測定条件 &amp; A/B 結果（内蔵 GPU: Radeon 780M）</h2>
-            <p>CPU/GPU: AMD Ryzen 7 8840U w/ Radeon 780M Graphics · 実描画解像度: <code>1920×1181</code> · 描画距離 12 · VSync OFF · 180 tick ウォームアップ後</p>
+            <div class="section-label">01 / A/B COMPARISON</div>
+            <h2>測定条件 &amp; A/B 比較結果</h2>
+            <p class="section-desc">AMD Ryzen 7 8840U w/ Radeon 780M Graphics · 実描画解像度: <code>1920x1181</code> · 描画距離 12 · VSync OFF · 180 tick ウォームアップ後</p>
           </div>
         </div>
 
-        <div class="bench-bars">
-          <div class="bench-row">
-            <div class="bench-row-top">
-              <span><strong>Sodium 0.6.13 ベースライン</strong> (<code>flywheel:indirect</code> · シェーダー無し)</span>
-              <strong>241.24 FPS · 1% Low 65.01 FPS</strong>
+        <div class="bench-box">
+          <div class="bench-bars">
+            <div class="bar-row">
+              <div class="bar-label">Sodium 0.6.13 Baseline</div>
+              <div class="bar-track"><div class="bar-fill sodium" style="width:100%"></div></div>
+              <div class="bar-val">241.24 FPS</div>
             </div>
-            <div class="bar-track"><div class="bar-fill bar-sodium" style="width:100%"></div></div>
-          </div>
-          <div class="bench-row">
-            <div class="bench-row-top">
-              <span><strong>Europium Default</strong> (<code>europium:gpu_driven</code> · V-Buffer GL46)</span>
-              <strong>151.59 FPS · 1% Low 54.02 FPS · Min 29.97 FPS</strong>
+            <div class="bar-row">
+              <div class="bar-label">Europium Default (GL46)</div>
+              <div class="bar-track"><div class="bar-fill europium" style="width:62.8%"></div></div>
+              <div class="bar-val">151.59 FPS</div>
             </div>
-            <div class="bar-track"><div class="bar-fill bar-eu" style="width:62.8%"></div></div>
           </div>
         </div>
 
@@ -69,18 +68,18 @@
           <table>
             <thead>
               <tr>
-                <th>モード (1920×1181)</th>
-                <th>Flywheel バックエンド</th>
-                <th>平均 FPS</th>
-                <th>平均 ms</th>
-                <th>1% Low FPS</th>
-                <th>最低 FPS</th>
-                <th>Layer 2 インスタンス</th>
+                <th>MODE (1920x1181)</th>
+                <th>FLYWHEEL BACKEND</th>
+                <th>AVG FPS</th>
+                <th>AVG MS</th>
+                <th>1% LOW</th>
+                <th>MIN FPS</th>
+                <th>LAYER 2 INSTANCES</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Sodium 0.6.13 ベースライン</strong></td>
+                <td><strong>Sodium 0.6.13 Baseline</strong></td>
                 <td><code>flywheel:indirect</code></td>
                 <td><strong>241.24 FPS</strong></td>
                 <td>4.145 ms</td>
@@ -101,10 +100,11 @@
           </table>
         </div>
 
-        <div class="grid-2" style="margin-top:24px">
-          <div class="card">
-            <h3>定常時 GPU / CPU 内訳 (<code>Profile:</code> ログ)</h3>
-            <p style="margin-bottom:8px">Europium Default モードの定常状態（1920×1181）では、<code>Profile:</code> 上で <strong>138.6〜173.9 FPS</strong> を記録し、CPU 側コストはわずか <strong><code>0.36〜0.58 ms/frame</code></strong> に収まっています。</p>
+        <div class="hairline-grid-2" style="margin-top:20px">
+          <div class="cell">
+            <div class="cell-num">GPU / CPU BREAKDOWN</div>
+            <h3>定常時 GPU / CPU 内訳 (<code>Profile:</code>)</h3>
+            <p>Europium Default モード定常時（1920x1181）では <code>Profile:</code> 上で <strong>138.6〜173.9 FPS</strong> を記録し、CPU 側コストは <strong><code>0.36〜0.58 ms/frame</code></strong> に収まっています。</p>
             <pre><code>Pass 3a Opaque : 0.412 - 0.447 ms
 Pass 3b Cutout : 0.949 - 1.076 ms
 Pass 2b Hi-Z   : 0.223 - 0.257 ms
@@ -112,15 +112,16 @@ Pass 6 Resolve : 1.414 - 1.652 ms (6a + 6b)
 Pass 8 Layer 2 : 0.529 - 0.627 ms (p8_l2)
 Pass 9 Comp    : 0.421 - 0.486 ms</code></pre>
           </div>
-          <div class="card">
-            <h3>実装した工業 Mod 向け最適化の効果</h3>
-            <p style="margin-bottom:8px">同じ工業ワールドで <code>854×480</code>（最適化前）→ <code>1920×1181</code>（最適化後・<strong>画素数 5.6 倍</strong>）へ引き上げたにもかかわらず、Default モードは大きく高速化しました：</p>
-            <ul style="margin:0;padding-left:18px;color:var(--text-muted);font-size:14px">
-              <li>平均 FPS：<code>116.55 FPS</code> → <strong><code>151.59 FPS</code> (+30.1%)</strong></li>
-              <li>1% Low FPS：<code>20.16 FPS</code> → <strong><code>54.02 FPS</code> (2.68 倍)</strong></li>
-              <li>Layer 2 毎フレーム DMA：<code>540 KB/f</code> → <strong><code>287.4 KB/f</code></strong></li>
-              <li>Cutout 昇格 (<code>subCut</code>)：<code>233,737</code> → <strong><code>202,251</code></strong> (<code>p3b_1</code> 約32%短縮)</li>
-            </ul>
+          <div class="cell">
+            <div class="cell-num">OPTIMIZATION DELTA</div>
+            <h3>工業 Mod 向け最適化の効果</h3>
+            <p>同一ワールドで <code>854x480</code>（最適化前）→ <code>1920x1181</code>（最適化後・<strong>画素数 5.6 倍</strong>）へ解像度を引き上げながら大きく高速化しました：</p>
+            <div class="kv-list" style="border:1px solid var(--border)">
+              <div class="kv-cell"><span>Avg FPS Delta</span><strong>116.55 -&gt; 151.59 (+30.1%)</strong></div>
+              <div class="kv-cell"><span>1% Low Delta</span><strong>20.16 -&gt; 54.02 (2.68x)</strong></div>
+              <div class="kv-cell"><span>Layer 2 DMA / Frame</span><strong>540 KB/f -&gt; 287.4 KB/f</strong></div>
+              <div class="kv-cell"><span>Cutout Promotion</span><strong>233,737 -&gt; 202,251</strong></div>
+            </div>
           </div>
         </div>
       </div>
@@ -130,23 +131,24 @@ Pass 9 Comp    : 0.421 - 0.486 ms</code></pre>
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>実機比較スクリーンショット (1920×1181)</h2>
-            <p>Create CTM / null スプライト逆引き修正後の描画結果：安山岩・真鍮ケース・歯車・水車・Mekanism 工場と風力発電機が欠けなく一致しています。</p>
+            <div class="section-label">02 / VISUAL PARITY</div>
+            <h2>実機比較スクリーンショット (1920x1181)</h2>
+            <p class="section-desc">Create CTM / null スプライト逆引き修正後：安山岩・真鍮ケース・歯車・水車・Mekanism 工場と風力発電機が一致しています。</p>
           </div>
         </div>
-        <div class="grid-2">
+        <div class="hairline-grid-2">
           <figure class="shot-card">
             <img src="/images/bench-sodium.png" alt="Sodium 0.6.13 FactoryBench Screenshot 1920x1181" loading="lazy" />
-            <figcaption>
-              <strong>Sodium 0.6.13 + flywheel:indirect (241.24 FPS)</strong>
-              ベースライン描画
+            <figcaption class="shot-body">
+              <h3>Sodium 0.6.13 + flywheel:indirect</h3>
+              <p>241.24 FPS · ベースライン描画</p>
             </figcaption>
           </figure>
           <figure class="shot-card">
             <img src="/images/bench-europium.png" alt="Europium Default FactoryBench Screenshot 1920x1181" loading="lazy" />
-            <figcaption>
-              <strong>Europium Default + europium:gpu_driven (151.59 FPS)</strong>
-              V-Buffer + Layer 2 GPU間接描画
+            <figcaption class="shot-body">
+              <h3>Europium Default + europium:gpu_driven</h3>
+              <p>151.59 FPS · V-Buffer + Layer 2 GPU間接描画</p>
             </figcaption>
           </figure>
         </div>
@@ -155,9 +157,12 @@ Pass 9 Comp    : 0.421 - 0.486 ms</code></pre>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Europium (ゆーろぴうむ！) Benchmarks</span>
-      <span><a href="/shaders/">シェーダー配布ページへ →</a></span>
+    <div class="container footer-grid">
+      <span class="mono">Europium (ゆーろぴうむ！) Benchmarks</span>
+      <div class="footer-links mono">
+        <a href="/shaders/">シェーダー配布へ →</a>
+        <a href="/architecture/">仕様・パイプライン →</a>
+      </div>
     </div>
   </footer>
   <script src="/scripts/nav.js"></script>

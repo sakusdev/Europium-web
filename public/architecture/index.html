@@ -11,30 +11,30 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand" href="/">
-        <span class="eu-badge"><small>63</small>Eu</span>
-        <span class="brand-text">
-          <span>Europium <span style="font-weight:500;color:var(--text-muted)">ゆーろぴうむ！</span></span>
-          <small>Architecture &amp; Pipeline Spec</small>
-        </span>
+        <span class="eu-mark"><small>63</small>Eu</span>
+        <span class="brand-name">Europium <span class="brand-ja">ゆーろぴうむ！</span></span>
       </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="メニュー">☰</button>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="メニュー">[MENU]</button>
       <nav class="nav-links" data-nav-links>
         <a href="/">概要</a>
-        <a href="/shaders/">シェーダー配布 (10種)</a>
-        <a href="/architecture/">設計・パイプライン</a>
-        <a href="/benchmarks/">実機ベンチマーク</a>
-        <a class="nav-cta" href="https://github.com/sakusdev/Europium" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="/shaders/">シェーダー (10種)</a>
+        <a href="/architecture/">仕様・パイプライン</a>
+        <a href="/benchmarks/">ベンチマーク</a>
+        <a href="https://github.com/sakusdev/Europium" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero" style="padding-bottom:32px">
+    <section class="page-intro">
       <div class="container">
-        <div class="eyebrow">SPEC v2.2 · OpenGL 4.6 Core DSA · Zero Per-Frame GC Allocation</div>
-        <h1><span class="gradient-text">GPU駆動 9パス V-Buffer</span><br />アーキテクチャ設計</h1>
+        <div class="tech-bar">
+          <span>SPEC v2.2 · OpenGL 4.6 Core DSA · Zero Per-Frame GC Allocation</span>
+          <span class="tech-bar-dim">PASS 1 – PASS 9 DAG</span>
+        </div>
+        <h1><span class="nowrap">GPU駆動 9パス</span> <span class="nowrap">V-Buffer</span> <span class="nowrap">アーキテクチャ設計</span></h1>
         <p class="lead">
-          Europium は OpenGL 4.6 の Direct State Access (DSA)、Persistent Explicit-Flush リングバッファ、そして 32-bit V-Buffer + Compute Resolve により、CPU 側の描画発行ボトルネックとピクセルシェーダーのオーバードローを同時に削減します。
+          Europium は OpenGL 4.6 の Direct State Access (DSA)、Persistent Explicit-Flush リングバッファ、および 32-bit V-Buffer + Compute Resolve により、CPU 側の描画発行ボトルネックとオーバードローを同時に削減します。
         </p>
       </div>
     </section>
@@ -43,39 +43,40 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>フレーム描画パイプラインの流れ</h2>
-            <p>1 フレーム内の Pass 1〜Pass 9 を DAG レンダーグラフ（一時リソースエイリアシング＋最小メモリバリア挿入）で管理します。</p>
+            <div class="section-label">01 / RENDER GRAPH DAG</div>
+            <h2>フレーム描画パイプライン (Pass 1〜Pass 9)</h2>
+            <p class="section-desc">一時リソースエイリアシングと最小メモリバリア挿入を伴う DAG レンダーグラフで管理されます。</p>
           </div>
         </div>
-        <div class="pipeline-flow">
-          <div class="pass-card">
-            <div class="pass-num">PASS 1 · PROLOGUE</div>
-            <h4>Frame Setup &amp; DMA</h4>
+        <div class="hairline-grid-3">
+          <div class="cell">
+            <div class="cell-num">PASS 1 · PROLOGUE</div>
+            <h3>Frame Setup &amp; DMA</h3>
             <p>DRS 解像度評価、288B <code>FrameUBO</code> / 192B <code>EnvironmentUBO</code> 更新、永続リングバッファの単一フラッシュと DMA コピー。</p>
           </div>
-          <div class="pass-card">
-            <div class="pass-num">PASS 2A · CULL</div>
-            <h4>前フレーム Hi-Z カリング &amp; 圧縮</h4>
+          <div class="cell">
+            <div class="cell-num">PASS 2A · CULL</div>
+            <h3>前フレーム Hi-Z カリング &amp; 圧縮</h3>
             <p>フラスタム・6方向背面・Hi-Z 遮蔽カリングを行い、64スレッド圧縮で <code>glMultiDrawArraysIndirectCount</code> 用コマンドを生成。</p>
           </div>
-          <div class="pass-card">
-            <div class="pass-num">PASS 3A / 3B · V-BUFFER</div>
-            <h4>Opaque &amp; Cutout ジオメトリ</h4>
+          <div class="cell">
+            <div class="cell-num">PASS 3A / 3B · V-BUFFER</div>
+            <h3>Opaque &amp; Cutout ジオメトリ</h3>
             <p><code>gl_VertexID / 6</code> の頂点プリングで 32-bit V-Buffer (<code>R32UI</code>) と Reversed-Z 深度のみを描画。O(1) 累積和で不透明 Mod Cutout は 3A へ昇格。</p>
           </div>
-          <div class="pass-card">
-            <div class="pass-num">PASS 2B · RE-TEST</div>
-            <h4>SPD Hi-Z 再構築 &amp; 2段目描画</h4>
-            <p>単一パスで 6 MIP の Hi-Z を構築し、Disoccluded 候補クラスタを再判定して欠けをゼロに抑えます。</p>
+          <div class="cell">
+            <div class="cell-num">PASS 2B · RE-TEST</div>
+            <h3>SPD Hi-Z 再構築 &amp; 2段目描画</h3>
+            <p>単一パスで 6 MIP の Hi-Z を構築し、Disoccluded 候補クラスタを再判定してカリング抜けをゼロに抑えます。</p>
           </div>
-          <div class="pass-card">
-            <div class="pass-num">PASS 4 / 5 / 6 · RESOLVE</div>
-            <h4>タイル分類・影・Compute Resolve</h4>
+          <div class="cell">
+            <div class="cell-num">PASS 4 / 5 / 6 · RESOLVE</div>
+            <h3>タイル分類・影・Compute Resolve</h3>
             <p>8×8 タイルをバケット分類し、Single-Bucket 最適化または <code>switch</code> 定数サンプラ分岐でマテリアル・ハイブリッド影・クラスタライトを解決。</p>
           </div>
-          <div class="pass-card">
-            <div class="pass-num">PASS 7 / 8 / 9 · FORWARD &amp; POST</div>
-            <h4>Flywheel Layer 2 / 水面 OIT / 合成</h4>
+          <div class="cell">
+            <div class="cell-num">PASS 7 / 8 / 9 · FORWARD &amp; POST</div>
+            <h3>Flywheel Layer 2 / OIT / 合成</h3>
             <p>GPU 駆動 Flywheel 機械描画、水面 SSR + Weighted-Blended OIT、大気 LUT・雲・Bloom/TAAU、バニラへの深度書き戻し。</p>
           </div>
         </div>
@@ -86,17 +87,18 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>厳格なモジュール境界 &amp; GLSL 460 ハードウェア制約</h2>
-            <p>Gradle 検証ゲート (<code>checkModuleBoundaries</code>, <code>validateShaders</code>, <code>lintShaders</code>) で毎ビルド自動検証されます。</p>
+            <div class="section-label">02 / MODULE BOUNDARIES &amp; LIMITS</div>
+            <h2>モジュール分離境界 &amp; GLSL 460 制約</h2>
+            <p class="section-desc">Gradle 検証ゲート (<code>checkModuleBoundaries</code>, <code>validateShaders</code>, <code>lintShaders</code>) で毎ビルド自動検証されます。</p>
           </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>モジュール</th>
-                <th>パッケージ</th>
-                <th>責務と分離ルール</th>
+                <th>MODULE</th>
+                <th>PACKAGE</th>
+                <th>RESPONSIBILITY &amp; BOUNDARY</th>
               </tr>
             </thead>
             <tbody>
@@ -128,24 +130,26 @@
               <tr>
                 <td><code>:tools</code></td>
                 <td><code>org.sakus.europium.tools</code></td>
-                <td>シェーダープリプロセッサおよび C4 動的サンプラ配列インデックス禁止 Linter</td>
+                <td>シェーダープリプロセッサおよび動的サンプラ配列インデックス禁止静的 Linter</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="grid-2" style="margin-top:20px">
-          <div class="card">
-            <h3>GL 最小ハードウェア要件 &amp; 2段階フォールバック</h3>
-            <p style="margin-bottom:8px">全パスが以下を超えないよう設計されています：</p>
-            <ul style="margin:0;padding-left:18px;color:var(--text-muted);font-size:14px">
-              <li>ステージあたり SSBO バインディング <code>&lt;= 8</code>（パスローカル <code>0..7</code>）</li>
-              <li>コンピュート Texture/Image ユニット <code>&lt;= 16</code></li>
-              <li>非定数サンプラ配列インデックス <code>0</code> 件（静的 Linter 強制）</li>
-              <li>GL 4.6 コンテキスト生成失敗時は GL 3.2 へ退避し <code>FALLBACK_SODIUM</code> ロック</li>
-            </ul>
+        <div class="hairline-grid-2" style="margin-top:20px">
+          <div class="cell">
+            <div class="cell-num">HARDWARE MINIMUMS</div>
+            <h3>パスローカル制約 &amp; 2段階フォールバック</h3>
+            <p>全パスは最小限の GL 4.6 リソース上限内に厳格に制限されています：</p>
+            <div class="kv-list" style="border:1px solid var(--border)">
+              <div class="kv-cell"><span>SSBO Bindings / Stage</span><strong>&lt;= 8 (0..7)</strong></div>
+              <div class="kv-cell"><span>Compute Img/Tex Units</span><strong>&lt;= 16</strong></div>
+              <div class="kv-cell"><span>Dynamic Sampler Index</span><strong>0 (Static Lint)</strong></div>
+              <div class="kv-cell"><span>Context Fallback</span><strong>GL 3.2 -&gt; Sodium</strong></div>
+            </div>
           </div>
-          <div class="card">
+          <div class="cell">
+            <div class="cell-num">JVM PROPERTIES</div>
             <h3>主な起動プロパティ (<code>-Deuropium.*</code>)</h3>
             <pre><code>-Deuropium.shaderPack=mellow
 -Deuropium.profileLog=true
@@ -160,9 +164,12 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Europium (ゆーろぴうむ！) · <code>org.sakus.europium</code></span>
-      <span><a href="/shaders/">シェーダー配布へ →</a></span>
+    <div class="container footer-grid">
+      <span class="mono">Europium (ゆーろぴうむ！) · org.sakus.europium</span>
+      <div class="footer-links mono">
+        <a href="/benchmarks/">実機ベンチマーク →</a>
+        <a href="/shaders/">シェーダー配布 →</a>
+      </div>
     </div>
   </footer>
   <script src="/scripts/nav.js"></script>

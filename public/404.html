@@ -10,29 +10,45 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand" href="/">
-        <span class="eu-badge"><small>63</small>Eu</span>
-        <span class="brand-text">
-          <span>Europium <span style="font-weight:500;color:var(--text-muted)">ゆーろぴうむ！</span></span>
-          <small>OpenGL 4.6 V-Buffer Engine</small>
-        </span>
+        <span class="eu-mark"><small>63</small>Eu</span>
+        <span class="brand-name">Europium <span class="brand-ja">ゆーろぴうむ！</span></span>
       </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="メニュー">[MENU]</button>
       <nav class="nav-links" data-nav-links>
         <a href="/">概要</a>
-        <a href="/shaders/">シェーダー配布 (10種)</a>
-        <a href="/architecture/">設計・パイプライン</a>
-        <a href="/benchmarks/">実機ベンチマーク</a>
+        <a href="/shaders/">シェーダー (10種)</a>
+        <a href="/architecture/">仕様・パイプライン</a>
+        <a href="/benchmarks/">ベンチマーク</a>
       </nav>
     </div>
   </header>
 
-  <main class="container" style="padding:96px 22px;text-align:center">
-    <div class="eyebrow">HTTP 404</div>
-    <h1>ページが見つかりません</h1>
-    <p class="lead" style="margin:0 auto 24px">指定された URL は存在しないか移動しました。</p>
-    <div class="btn-row" style="justify-content:center">
-      <a class="btn btn-primary" href="/">トップページへ戻る</a>
-      <a class="btn" href="/shaders/">シェーダー配布ページへ</a>
+  <main class="container" style="padding:48px 18px 80px">
+    <div class="tech-bar">
+      <span>HTTP 404 · NOT FOUND</span>
+      <span class="tech-bar-dim">EUROPIUM-WEB</span>
     </div>
+    <h1 style="font-size:28px;margin-bottom:10px">ページが見つかりません</h1>
+    <p class="lead">指定された URL は存在しないか移動しました。</p>
+    <div class="primary-action">
+      <a class="btn btn-primary" href="/">トップページへ戻る →</a>
+    </div>
+    <nav class="index-links" style="max-width:460px">
+      <a class="index-link-row" href="/shaders/">
+        <span class="index-link-left">
+          <span class="index-num">01</span>
+          <span class="index-title">シェーダー配布 (10種)</span>
+        </span>
+        <span class="index-arrow">→</span>
+      </a>
+      <a class="index-link-row" href="/architecture/">
+        <span class="index-link-left">
+          <span class="index-num">02</span>
+          <span class="index-title">設計・パイプライン</span>
+        </span>
+        <span class="index-arrow">→</span>
+      </a>
+    </nav>
   </main>
   <script src="/scripts/nav.js"></script>
 </body>

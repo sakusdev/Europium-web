@@ -33,21 +33,21 @@
     modalTitle.textContent = `${pack.name} (${pack.version})`;
     const pipelineJson = JSON.stringify(pack.pipeline, null, 2);
     modalBody.innerHTML = `
-      <p style="margin-top:0;color:var(--text-muted)">
-        <strong>作者 / Upstream:</strong> ${escapeHtml(pack.author)}<br />
-        <strong>ライセンス:</strong> <code>${escapeHtml(pack.license)}</code> ·
-        <a href="${escapeHtml(pack.upstreamUrl)}" target="_blank" rel="noopener noreferrer">上流リポジトリを開く ↗</a>
-      </p>
-      <p style="font-size:13px;color:var(--text-muted)">
-        <strong>SHA-256:</strong> <code>${escapeHtml(pack.sha256)}</code> (${formatBytes(pack.sizeBytes)})
-      </p>
-      <h4 style="margin:16px 0 6px">pipeline.json</h4>
+      <div class="modal-meta">
+        <div><strong>作者 / Upstream:</strong> ${escapeHtml(pack.author)}</div>
+        <div>
+          <strong>ライセンス:</strong> <code>${escapeHtml(pack.license)}</code> ·
+          <a href="${escapeHtml(pack.upstreamUrl)}" target="_blank" rel="noopener noreferrer">上流リポジトリ ↗</a>
+        </div>
+        <div><strong>SHA-256:</strong> <code>${escapeHtml(pack.sha256)}</code> (${formatBytes(pack.sizeBytes)})</div>
+      </div>
+      <div class="modal-section-title">pipeline.json</div>
       <pre><code>${escapeHtml(pipelineJson)}</code></pre>
-      <h4 style="margin:16px 0 6px">NOTICE.md (ライセンス・帰属表記)</h4>
+      <div class="modal-section-title">NOTICE.md (ライセンス・帰属表記)</div>
       <pre><code>${escapeHtml(pack.notice || "No NOTICE.md")}</code></pre>
-      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <div class="pack-actions">
         <a class="btn btn-primary btn-sm" href="${escapeHtml(pack.downloadUrl)}" download>ZIP をダウンロード (${formatBytes(pack.sizeBytes)})</a>
-        <a class="btn btn-sm" href="/api/shaderpacks/${encodeURIComponent(pack.id)}" target="_blank" rel="noopener noreferrer">JSON API</a>
+        <a class="btn btn-sm" href="/api/shaderpacks/${encodeURIComponent(pack.id)}" target="_blank" rel="noopener noreferrer">JSON API ↗</a>
       </div>
     `;
     modal.showModal();
@@ -74,10 +74,10 @@
   function render() {
     const filtered = allPacks.filter(matchesFilter);
     if (countEl) {
-      countEl.textContent = `${filtered.length} / ${allPacks.length} パック表示中`;
+      countEl.textContent = `${filtered.length} / ${allPacks.length} PACKS`;
     }
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="card" style="grid-column:1/-1"><p>条件に一致するシェーダーパックが見つかりませんでした。</p></div>`;
+      grid.innerHTML = `<div class="cell" style="grid-column:1/-1"><p>条件に一致するシェーダーパックが見つかりませんでした。</p></div>`;
       return;
     }
 
@@ -90,7 +90,7 @@
           .map(([k, v]) => `${k}=${v}`)
           .join(", ");
         const tagsHtml = (p.tags || [])
-          .map((t) => `<span class="badge">${escapeHtml(t)}</span>`)
+          .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
           .join("");
 
         return `
@@ -100,13 +100,13 @@
               <div class="pack-header">
                 <div>
                   <h3 class="pack-title">${escapeHtml(p.name)}</h3>
-                  <div class="pack-meta">id: ${escapeHtml(p.id)} · v${escapeHtml(p.version)} · ${formatBytes(p.sizeBytes)}</div>
+                  <div class="pack-meta">${escapeHtml(p.id)} · v${escapeHtml(p.version)} · ${formatBytes(p.sizeBytes)}</div>
                 </div>
-                <span class="badge ${p.hdrOutput ? "badge-hdr" : "badge-sdr"}">${p.hdrOutput ? "HDR" : "SDR"}</span>
+                <span class="tag ${p.hdrOutput ? "tag-strong" : ""}">${p.hdrOutput ? "HDR" : "SDR"}</span>
               </div>
               <p class="pack-desc">${escapeHtml(p.descriptionJa)}</p>
               <div class="tag-row">
-                <span class="badge badge-lic">${escapeHtml(p.license)}</span>
+                <span class="tag tag-strong">${escapeHtml(p.license)}</span>
                 ${tagsHtml}
               </div>
               <div class="pack-checksum">
@@ -115,9 +115,9 @@
               </div>
             </div>
             <div class="pack-actions">
-              <a class="btn btn-primary btn-sm" href="${escapeHtml(p.downloadUrl)}" download>⬇ .zip ダウンロード</a>
+              <a class="btn btn-primary btn-sm" href="${escapeHtml(p.downloadUrl)}" download>.zip ダウンロード →</a>
               <button type="button" class="btn btn-sm" data-inspect-id="${escapeHtml(p.id)}">詳細 / NOTICE</button>
-              <button type="button" class="btn btn-sm" data-copy-sha="${escapeHtml(p.sha256)}">SHA-256 コピー</button>
+              <button type="button" class="btn btn-sm" data-copy-sha="${escapeHtml(p.sha256)}">SHA-256</button>
               <a class="btn btn-sm" href="${escapeHtml(p.upstreamUrl)}" target="_blank" rel="noopener noreferrer">Upstream ↗</a>
             </div>
           </article>
@@ -139,7 +139,7 @@
         try {
           await navigator.clipboard.writeText(sha);
           const orig = btn.textContent;
-          btn.textContent = "コピー済み ✓";
+          btn.textContent = "COPIED";
           setTimeout(() => {
             btn.textContent = orig;
           }, 1400);
@@ -184,6 +184,6 @@
       render();
     })
     .catch((err) => {
-      grid.innerHTML = `<div class="card" style="grid-column:1/-1"><p>シェーダーカタログの読み込みに失敗しました (${escapeHtml(err.message)})。</p></div>`;
+      grid.innerHTML = `<div class="cell" style="grid-column:1/-1"><p>シェーダーカタログの読み込みに失敗しました (${escapeHtml(err.message)})。</p></div>`;
     });
 })();
