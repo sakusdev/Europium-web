@@ -33,21 +33,22 @@
     modalTitle.textContent = `${pack.name} (${pack.version})`;
     const pipelineJson = JSON.stringify(pack.pipeline, null, 2);
     modalBody.innerHTML = `
-      <div class="modal-meta">
-        <div><strong>作者 / Upstream:</strong> ${escapeHtml(pack.author)}</div>
-        <div>
-          <strong>ライセンス:</strong> <code>${escapeHtml(pack.license)}</code> ·
-          <a href="${escapeHtml(pack.upstreamUrl)}" target="_blank" rel="noopener noreferrer">上流リポジトリ ↗</a>
-        </div>
-        <div><strong>SHA-256:</strong> <code>${escapeHtml(pack.sha256)}</code> (${formatBytes(pack.sizeBytes)})</div>
+      <dl class="spec-dl">
+        <div class="spec-row"><dt>Author</dt><dd>${escapeHtml(pack.author)}</dd></div>
+        <div class="spec-row"><dt>License</dt><dd><code>${escapeHtml(pack.license)}</code> · <a href="${escapeHtml(pack.upstreamUrl)}" target="_blank" rel="noopener noreferrer">Upstream ↗</a></dd></div>
+        <div class="spec-row"><dt>SHA-256</dt><dd><code>${escapeHtml(pack.sha256)}</code> (${formatBytes(pack.sizeBytes)})</dd></div>
+      </dl>
+      <div>
+        <div class="modal-section-title">pipeline.json</div>
+        <pre><code>${escapeHtml(pipelineJson)}</code></pre>
       </div>
-      <div class="modal-section-title">pipeline.json</div>
-      <pre><code>${escapeHtml(pipelineJson)}</code></pre>
-      <div class="modal-section-title">NOTICE.md (ライセンス・帰属表記)</div>
-      <pre><code>${escapeHtml(pack.notice || "No NOTICE.md")}</code></pre>
-      <div class="pack-actions">
-        <a class="btn btn-primary btn-sm" href="${escapeHtml(pack.downloadUrl)}" download>ZIP をダウンロード (${formatBytes(pack.sizeBytes)})</a>
-        <a class="btn btn-sm" href="/api/shaderpacks/${encodeURIComponent(pack.id)}" target="_blank" rel="noopener noreferrer">JSON API ↗</a>
+      <div>
+        <div class="modal-section-title">NOTICE.md</div>
+        <pre><code>${escapeHtml(pack.notice || "No NOTICE.md")}</code></pre>
+      </div>
+      <div class="modal-actions">
+        <a class="btn-primary btn-sm" href="${escapeHtml(pack.downloadUrl)}" download>Download .zip (${formatBytes(pack.sizeBytes)}) →</a>
+        <a class="text-link" href="/api/shaderpacks/${encodeURIComponent(pack.id)}" target="_blank" rel="noopener noreferrer">JSON API ↗</a>
       </div>
     `;
     modal.showModal();
@@ -77,48 +78,34 @@
       countEl.textContent = `${filtered.length} / ${allPacks.length} PACKS`;
     }
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="cell" style="grid-column:1/-1"><p>条件に一致するシェーダーパックが見つかりませんでした。</p></div>`;
+      grid.innerHTML = `<div class="pack-row"><p>条件に一致するシェーダーパックが見つかりませんでした。</p></div>`;
       return;
     }
 
     grid.innerHTML = filtered
       .map((p) => {
         const previewHtml = p.previewImage
-          ? `<img class="pack-preview" src="${escapeHtml(p.previewImage)}" alt="${escapeHtml(p.name)} スクリーンショット" loading="lazy" />`
+          ? `<img class="pack-thumb" src="${escapeHtml(p.previewImage)}" alt="${escapeHtml(p.name)} スクリーンショット" loading="lazy" />`
           : "";
         const definesStr = Object.entries(p.defines || {})
           .map(([k, v]) => `${k}=${v}`)
           .join(", ");
-        const tagsHtml = (p.tags || [])
-          .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
-          .join("");
 
         return `
-          <article class="pack-card">
-            <div>
-              ${previewHtml}
-              <div class="pack-header">
-                <div>
-                  <h3 class="pack-title">${escapeHtml(p.name)}</h3>
-                  <div class="pack-meta">${escapeHtml(p.id)} · v${escapeHtml(p.version)} · ${formatBytes(p.sizeBytes)}</div>
-                </div>
-                <span class="tag ${p.hdrOutput ? "tag-strong" : ""}">${p.hdrOutput ? "HDR" : "SDR"}</span>
-              </div>
-              <p class="pack-desc">${escapeHtml(p.descriptionJa)}</p>
-              <div class="tag-row">
-                <span class="tag tag-strong">${escapeHtml(p.license)}</span>
-                ${tagsHtml}
-              </div>
-              <div class="pack-checksum">
-                Author: ${escapeHtml(p.author)}${definesStr ? ` · Defines: ${escapeHtml(definesStr)}` : ""}<br />
-                SHA-256: ${escapeHtml(p.sha256.slice(0, 24))}…
-              </div>
+          <article class="pack-row">
+            <div class="pack-row-head">
+              <h3 class="pack-title">${escapeHtml(p.name)}</h3>
+              <a class="pack-dl" href="${escapeHtml(p.downloadUrl)}" download>Download .zip →</a>
             </div>
-            <div class="pack-actions">
-              <a class="btn btn-primary btn-sm" href="${escapeHtml(p.downloadUrl)}" download>.zip ダウンロード →</a>
-              <button type="button" class="btn btn-sm" data-inspect-id="${escapeHtml(p.id)}">詳細 / NOTICE</button>
-              <button type="button" class="btn btn-sm" data-copy-sha="${escapeHtml(p.sha256)}">SHA-256</button>
-              <a class="btn btn-sm" href="${escapeHtml(p.upstreamUrl)}" target="_blank" rel="noopener noreferrer">Upstream ↗</a>
+            <div class="pack-meta">${escapeHtml(p.id)} · v${escapeHtml(p.version)} · ${escapeHtml(p.license)} · ${p.hdrOutput ? "HDR" : "SDR"} · ${formatBytes(p.sizeBytes)} · ${escapeHtml(p.author)}${definesStr ? ` · ${escapeHtml(definesStr)}` : ""}</div>
+            <p class="pack-desc">${escapeHtml(p.descriptionJa)}</p>
+            ${previewHtml}
+            <div class="pack-links">
+              <button type="button" class="text-link" data-inspect-id="${escapeHtml(p.id)}">pipeline.json / NOTICE</button>
+              <span>·</span>
+              <button type="button" class="text-link" data-copy-sha="${escapeHtml(p.sha256)}">SHA-256: ${escapeHtml(p.sha256.slice(0, 12))}…</button>
+              <span>·</span>
+              <a class="text-link" href="${escapeHtml(p.upstreamUrl)}" target="_blank" rel="noopener noreferrer">Upstream ↗</a>
             </div>
           </article>
         `;
@@ -136,15 +123,15 @@
     grid.querySelectorAll("[data-copy-sha]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const sha = btn.getAttribute("data-copy-sha") || "";
+        const orig = btn.textContent;
         try {
           await navigator.clipboard.writeText(sha);
-          const orig = btn.textContent;
-          btn.textContent = "COPIED";
+          btn.textContent = "Copied SHA-256";
           setTimeout(() => {
             btn.textContent = orig;
           }, 1400);
         } catch {
-          btn.textContent = sha.slice(0, 12);
+          btn.textContent = sha.slice(0, 16);
         }
       });
     });
@@ -184,6 +171,6 @@
       render();
     })
     .catch((err) => {
-      grid.innerHTML = `<div class="cell" style="grid-column:1/-1"><p>シェーダーカタログの読み込みに失敗しました (${escapeHtml(err.message)})。</p></div>`;
+      grid.innerHTML = `<div class="pack-row"><p>シェーダーカタログの読み込みに失敗しました (${escapeHtml(err.message)})。</p></div>`;
     });
 })();

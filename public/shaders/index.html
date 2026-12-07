@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>モダンGL版 移植シェーダー配布 — Europium (ゆーろぴうむ！)</title>
   <meta name="description" content="Europium (GLSL 460 V-Buffer Pipeline) 向けに移植した 10 種類のオープンソースシェーダーパック配布ハブ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles/main.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-bar">
-      <a class="brand" href="/">
-        <span class="eu-mark"><small>63</small>Eu</span>
-        <span class="brand-name">Europium <span class="brand-ja">ゆーろぴうむ！</span></span>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="メニュー">[MENU]</button>
+      <a class="brand" href="/">Europium <span class="brand-ja">ゆーろぴうむ！</span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="メニュー">Menu</button>
       <nav class="nav-links" data-nav-links>
         <a href="/">概要</a>
         <a href="/shaders/">シェーダー (10種)</a>
@@ -29,57 +29,50 @@
     <section class="page-intro">
       <div class="container">
         <div class="tech-bar">
-          <span>GLSL 460 Core · Compute + Composite Hooks · SHA-256 Verified</span>
+          <span>GLSL 460 Core · Compute / Sky / Post Hooks · SHA-256 Verified</span>
           <span class="tech-bar-dim">10 OSS PACKS</span>
         </div>
-        <h1>モダンGL版 <span class="nowrap">移植シェーダー配布ハブ</span></h1>
+        <h1>モダンGL版 <span class="nowrap">移植シェーダー配布</span></h1>
         <p class="lead">
-          Europium の Compute Resolve / Sky / Post パイプライン向けに移植・検証された <strong>全 10 種のオープンソースシェーダーパック</strong> を直接ダウンロードできます。各 ZIP には <code>pipeline.json</code>、各種 GLSL フック、および <code>NOTICE.md</code> を同梱しています。
+          Europium の Compute Resolve / Sky / Post パイプライン向けに移植した <strong>10 種のオープンソースシェーダーパック</strong> を配信しています。すべての ZIP に <code>pipeline.json</code>、GLSL 460 フック、および <code>NOTICE.md</code> を同梱しています。
         </p>
-        <div class="callout">
-          <strong>互換性とライセンス:</strong>
-          これらのシェーダーパックは <strong>Europium (OpenGL 4.6 Core)</strong> 専用フォーマット（<code>pipeline.json</code> + GLSL 460 フック）であり、従来の Iris / OptiFine 用パックとは仕様が異なります。元の作者のライセンス（MIT / Apache-2.0 / LGPL-3.0 / GPL-3.0 / MPL-2.0）を尊重し、すべてのアーカイブに <code>NOTICE.md</code> と上流 URL を同梱しています。
-        </div>
+        <p class="note-prose">
+          <strong>互換性とライセンス:</strong> これらは Europium (OpenGL 4.6 Core) 専用形式であり、Iris / OptiFine 用パックとは仕様が異なります。元の各作者のライセンス（MIT / Apache-2.0 / LGPL-3.0 / GPL-3.0 / MPL-2.0）に基づき、全アーカイブへ帰属表記と上流 URL を含めています。
+        </p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="spec-section">
       <div class="container">
         <div class="filter-bar">
-          <input id="pack-search" class="search-input" type="search" placeholder="検索 (例: mellow, retro, bloom, MIT)..." aria-label="シェーダー検索" />
-          <div class="filter-group" role="group" aria-label="HDRフィルタ">
-            <button type="button" class="chip active" data-filter-kind="hdr" data-filter-value="all">ALL</button>
-            <button type="button" class="chip" data-filter-kind="hdr" data-filter-value="hdr">HDR</button>
-            <button type="button" class="chip" data-filter-kind="hdr" data-filter-value="sdr">SDR</button>
-          </div>
-          <div class="filter-group" role="group" aria-label="ライセンスフィルタ">
-            <button type="button" class="chip active" data-filter-kind="license" data-filter-value="all">ALL LICENSE</button>
-            <button type="button" class="chip" data-filter-kind="license" data-filter-value="mit">MIT</button>
-            <button type="button" class="chip" data-filter-kind="license" data-filter-value="lgpl">LGPL</button>
-            <button type="button" class="chip" data-filter-kind="license" data-filter-value="gpl">GPL</button>
-            <button type="button" class="chip" data-filter-kind="license" data-filter-value="other">Apache/MPL</button>
+          <input id="pack-search" class="search-input" type="search" placeholder="検索: mellow, retro, bloom, MIT..." aria-label="シェーダー検索" />
+          <div class="filter-controls">
+            <div class="filter-group" role="group" aria-label="HDRフィルタ">
+              <button type="button" class="filter-tab active" data-filter-kind="hdr" data-filter-value="all">ALL</button>
+              <button type="button" class="filter-tab" data-filter-kind="hdr" data-filter-value="hdr">HDR</button>
+              <button type="button" class="filter-tab" data-filter-kind="hdr" data-filter-value="sdr">SDR</button>
+            </div>
+            <div class="filter-group" role="group" aria-label="ライセンスフィルタ">
+              <button type="button" class="filter-tab active" data-filter-kind="license" data-filter-value="all">ALL LICENSE</button>
+              <button type="button" class="filter-tab" data-filter-kind="license" data-filter-value="mit">MIT</button>
+              <button type="button" class="filter-tab" data-filter-kind="license" data-filter-value="lgpl">LGPL</button>
+              <button type="button" class="filter-tab" data-filter-kind="license" data-filter-value="gpl">GPL</button>
+              <button type="button" class="filter-tab" data-filter-kind="license" data-filter-value="other">Apache/MPL</button>
+            </div>
           </div>
         </div>
-        <p id="pack-count" class="mono" style="color:var(--text-dim);font-size:12px;margin:0 0 14px">LOADING CATALOG...</p>
-        <div id="shaderpack-grid" class="pack-grid"></div>
+        <div id="pack-count" class="pack-count">LOADING CATALOG...</div>
+        <div id="shaderpack-grid" class="pack-list"></div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="spec-section">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-label">SPEC / PACKAGING</div>
-            <h2>パック構造・導入手順・<code>pipeline.json</code> 仕様</h2>
-            <p class="section-desc">Europium のシェーダーパックは <code>pipeline.json</code> と最大 3 つの GLSL フックで構成されます。</p>
-          </div>
-        </div>
-        <div class="hairline-grid-2">
-          <div class="cell">
-            <div class="cell-num">INSTALL</div>
-            <h3>導入方法</h3>
-            <p>ダウンロードした <code>.zip</code> をゲームディレクトリの <code>shaderpacks/</code> へ配置します。起動フラグ <code>-Deuropium.shaderPack=mellow</code> での即時指定も可能です。</p>
-            <pre><code>&lt;gameDir&gt;/shaderpacks/
+        <h2>パック構造 &amp; <code>pipeline.json</code> スキーマ</h2>
+        <div class="sub-block">
+          <h3>導入レイアウト</h3>
+          <p>ダウンロードした <code>.zip</code> を <code>&lt;gameDir&gt;/shaderpacks/</code> に配置します。起動オプション <code>-Deuropium.shaderPack=mellow</code> での直接指定にも対応しています。</p>
+          <pre><code>&lt;gameDir&gt;/shaderpacks/
   └── europium-mellow-3.5-gl46.zip
       ├── pipeline.json
       ├── NOTICE.md
@@ -87,12 +80,11 @@
           ├── surface_shade.glsl
           ├── sky_shade.glsl
           └── post_composite.glsl</code></pre>
-          </div>
-          <div class="cell">
-            <div class="cell-num">SCHEMA v1</div>
-            <h3><code>pipeline.json</code> スキーマ例</h3>
-            <p>定義ファイルはパストラバーサル検証を経てロードされ、<code>resolve_mvp.comp</code> / <code>sky_lut.comp</code> / <code>composite_to_vanilla.frag</code> へ展開されます。</p>
-            <pre><code>{
+        </div>
+        <div class="sub-block">
+          <h3>スキーマ定義例</h3>
+          <p>ロード時にパストラバーサル検証を行い、<code>resolve_mvp.comp</code> / <code>sky_lut.comp</code> / <code>composite_to_vanilla.frag</code> へプリプロセス展開します。</p>
+          <pre><code>{
   "schemaVersion": 1,
   "id": "mellow",
   "name": "Mellow Shader (Port)",
@@ -103,7 +95,6 @@
   "hdrOutput": true,
   "defines": { "MELLOW_PURKINJE": 1 }
 }</code></pre>
-          </div>
         </div>
       </div>
     </section>
@@ -111,16 +102,16 @@
 
   <dialog id="pack-modal" class="pack-modal" aria-labelledby="modal-title">
     <div class="modal-head">
-      <h3 id="modal-title" class="mono">Shaderpack Details</h3>
-      <button id="modal-close" type="button" class="btn btn-sm mono">[CLOSE]</button>
+      <h3 id="modal-title">Shaderpack Details</h3>
+      <button id="modal-close" type="button" class="text-link">Close</button>
     </div>
     <div id="modal-body" class="modal-body"></div>
   </dialog>
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <span class="mono">Europium (ゆーろぴうむ！) Shaderpack Hub</span>
-      <div class="footer-links mono">
+      <span>Europium (ゆーろぴうむ！) Shaderpack Hub</span>
+      <div class="footer-links">
         <a href="/api/shaderpacks">/api/shaderpacks</a>
         <a href="/">← トップへ戻る</a>
       </div>
